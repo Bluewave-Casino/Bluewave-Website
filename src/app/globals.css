@@ -1,0 +1,49 @@
+/* Colors taken from the Blue Wave Gaming logo. */
+:root {
+  --deep: #03101f;
+  --sea: #0a4478;
+  --crest: #4db5f0;
+  --mist: #c9e3f5;
+  --foam: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--deep);
+  color: var(--foam);
+  font-family: var(--font-saira), system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foam);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
