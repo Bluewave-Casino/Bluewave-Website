@@ -12,10 +12,10 @@ import type { ArtName } from "@/components/GameArt";
 import type { BrandName } from "@/components/BrandLogo";
 
 /**
- * Your Facebook Messenger link, for example "https://m.me/your-page-name".
+ * Opens a chat with the Blue Edge Casino page: https://m.me/ and the page id.
  * While this is empty, the buttons say the link is coming soon.
  */
-export const messengerUrl: string = "https://m.me/61593578620332";
+export const messengerUrl: string = "https://m.me/61588853343099";
 
 /** Your WhatsApp link: https://wa.me/ and the number with its country code. */
 export const whatsappUrl = "https://wa.me/15804400627";
@@ -44,7 +44,7 @@ export const contacts: {
     label: "Facebook page",
     detail: "Blue Edge Casino",
     links: [
-      { action: "Message", url: "https://m.me/61588853343099" },
+      { action: "Message", url: messengerUrl },
       {
         action: "Visit",
         url: "https://www.facebook.com/profile.php?id=61588853343099",
