@@ -16,3 +16,10 @@
   display: flex;
   flex: none;
 }
+
+/* The row holds four equal copies, so a quarter is one full loop. */
+@keyframes slide {
+  to {
+    transform: translateX(-25%);
+  }
+}

@@ -55,24 +55,6 @@ button {
   outline-offset: 3px;
 }
 
-/* Used by every moving row. The row holds four equal copies. */
-@keyframes slide {
-  to {
-    transform: translateX(-25%);
-  }
-}
-
-@keyframes shine {
-  0%,
-  70% {
-    transform: translateX(-120%) skewX(-20deg);
-  }
-
-  100% {
-    transform: translateX(420%) skewX(-20deg);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

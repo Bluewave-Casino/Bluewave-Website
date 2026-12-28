@@ -53,3 +53,14 @@
 .pending {
   border: 1px dashed var(--blue);
 }
+
+@keyframes shine {
+  0%,
+  70% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+
+  100% {
+    transform: translateX(420%) skewX(-20deg);
+  }
+}
