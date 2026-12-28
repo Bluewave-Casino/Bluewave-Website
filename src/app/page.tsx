@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Contacts } from "@/components/Contacts";
+import { GetApp } from "@/components/GetApp";
 import { HomePlay } from "@/components/HomePlay";
 import { Offers } from "@/components/Offers";
 import styles from "./site.module.css";
@@ -21,6 +22,14 @@ export default function Home() {
           Send us one message and we&apos;ll help you get set up to play.
         </p>
         <Contacts />
+      </section>
+
+      <section className={styles.section}>
+        <h2 className={styles.title}>Get the app</h2>
+        <p className={styles.lead}>
+          Chat with us, spin the free wheel and know when we reply.
+        </p>
+        <GetApp />
       </section>
     </HomePlay>
   );

@@ -11,7 +11,7 @@
   list-style: none;
 }
 
-.contacts li {
+.contacts > li {
   position: relative;
   display: grid;
   grid-template-rows: 1fr auto;
@@ -24,7 +24,7 @@
   background: var(--panel);
 }
 
-.contacts li:hover {
+.contacts > li:hover {
   border-color: var(--blue);
 }
 

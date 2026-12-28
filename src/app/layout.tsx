@@ -40,6 +40,7 @@ const menu: NavItem[] = [
   { href: "/contact", label: "Contact us", icon: "chat" },
   { href: "/games", label: "Games", icon: "games" },
   { href: "/bonuses", label: "Bonuses", icon: "gift" },
+  { href: "/get-the-app", label: "Get the app", icon: "download" },
   { href: "/how-to-play", label: "How to play", icon: "steps", heading: "Help" },
   { href: "/questions", label: "Questions", icon: "questions" },
 ];
@@ -139,6 +140,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/contact">Contact us</Link>
               <Link href="/games">Games</Link>
               <Link href="/bonuses">Bonuses</Link>
+              <Link href="/get-the-app">Get the app</Link>
               <Link href="/how-to-play">How to play</Link>
               <Link href="/questions">Questions</Link>
               <Link href="/questions#play-responsibly">Play responsibly</Link>

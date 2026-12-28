@@ -1,0 +1,23 @@
+/* Uses the contact cards, with steps between the text and the button. */
+.phones > li {
+  grid-template-rows: auto 1fr auto;
+}
+
+.phones[data-phone="android"] > [data-for="iphone"],
+.phones[data-phone="iphone"] > [data-for="android"] {
+  display: none;
+}
+
+.steps {
+  grid-column: 1 / -1;
+  align-self: start;
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.steps li::marker {
+  color: var(--gold);
+  font-weight: 800;
+}
