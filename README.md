@@ -1,4 +1,4 @@
-# Bluewave
+# Blue Wave Gaming
 
 Next.js (App Router) site in TypeScript.
 
@@ -9,8 +9,11 @@ npm run build  # production build
 npm run lint
 ```
 
+- `src/lib/site.ts`: Messenger link, games, steps and questions
 - `src/app/page.tsx`: home page
-- `src/app/layout.tsx`: page title, description and font
+- `src/app/layout.tsx`: page title, description and fonts
 - `src/app/globals.css`: brand colors
-- `src/lib/site.ts`: Messenger link, games list and steps
-- `src/assets/`: logo files
+- `src/components/GameArt.tsx`: drawings on the game cards
+- `src/components/GamePicker.tsx`: game lobby and the message bar
+- `src/components/NavLinks.tsx`: side menu and phone tabs
+- `src/assets/`: logo files and game images

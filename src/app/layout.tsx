@@ -1,11 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Saira } from "next/font/google";
+import { Figtree, Saira } from "next/font/google";
 import "./globals.css";
 
 const saira = Saira({
   variable: "--font-saira",
   subsets: ["latin"],
   axes: ["wdth"],
+});
+
+const figtree = Figtree({
+  variable: "--font-figtree",
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -20,7 +25,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={saira.variable}>
+    <html lang="en" className={`${saira.variable} ${figtree.variable}`}>
       <body>{children}</body>
     </html>
   );

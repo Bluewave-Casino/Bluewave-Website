@@ -1,35 +1,49 @@
-/* Colors taken from the Blue Wave Gaming logo. */
 :root {
+  /* From the Blue Wave Gaming logo. */
   --deep: #03101f;
-  --sea: #0a4478;
+  --rail: #0a2036;
+  --felt: #0f62a8;
+  --felt-shade: #083a6b;
   --crest: #4db5f0;
-  --mist: #c9e3f5;
+  --mist: #c3daec;
   --foam: #ffffff;
+
+  /* The yellow casino chip. Only for the main action and the picked card. */
+  --chip: #ffc83d;
+  --chip-hover: #ffd971;
+
+  --sidebar: 248px;
+
+  --display: var(--font-saira), system-ui, sans-serif;
+  --body: var(--font-figtree), system-ui, sans-serif;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
   background: var(--deep);
   color: var(--foam);
-  font-family: var(--font-saira), system-ui, sans-serif;
-  font-size: 1.125rem;
-  line-height: 1.55;
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
 }
 
 h1,
 h2,
 h3 {
-  font-stretch: 75%;
+  font-family: var(--display);
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
@@ -38,8 +52,14 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--foam);
-  outline-offset: 4px;
+  outline: 3px solid var(--chip);
+  outline-offset: 3px;
+}
+
+@media (min-width: 1000px) {
+  html {
+    scroll-padding-top: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

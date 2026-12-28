@@ -1,0 +1,65 @@
+.table {
+  position: relative;
+  width: min(100%, 290px);
+  margin-inline: auto;
+  aspect-ratio: 560 / 590;
+}
+
+.card {
+  position: absolute;
+  top: 7%;
+  left: 34.5%;
+  width: 31%;
+  transform: rotate(var(--turn));
+  transform-origin: 50% 165%;
+  filter: drop-shadow(0 6px 10px rgb(3 16 31 / 0.35));
+  animation: fan 750ms cubic-bezier(0.2, 0.8, 0.2, 1) 150ms backwards;
+}
+
+.logo {
+  position: absolute;
+  bottom: 17%;
+  left: 21%;
+  width: 58%;
+  height: auto;
+}
+
+.rule {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  overflow: visible;
+}
+
+.printed {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-width: 2.5;
+}
+
+.rule text {
+  fill: var(--foam);
+  font-family: var(--display);
+  font-size: 25px;
+  font-weight: 600;
+}
+
+/* The hand opens once when the page loads. */
+@keyframes fan {
+  from {
+    transform: translateY(35%) rotate(0deg);
+  }
+}
+
+@media (min-width: 700px) {
+  .table {
+    width: min(100%, 390px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}

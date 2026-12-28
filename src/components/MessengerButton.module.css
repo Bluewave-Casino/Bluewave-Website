@@ -1,24 +1,42 @@
 .button,
 .pending {
   display: inline-block;
-  padding: 1rem 1.75rem;
-  border-radius: 6px;
-  font-size: 1.125rem;
+  border-radius: 999px;
   font-weight: 700;
+  line-height: 1.2;
   text-align: center;
+  white-space: nowrap;
+}
+
+.large {
+  padding: 1.05rem 1.9rem;
+  font-size: 1.125rem;
+}
+
+.small {
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
 }
 
 .button {
-  background: var(--crest);
+  background: var(--chip);
   color: var(--deep);
   text-decoration: none;
 }
 
 .button:hover {
-  background: var(--foam);
+  background: var(--chip-hover);
 }
 
 .pending {
   border: 2px dashed var(--crest);
   color: var(--foam);
+}
+
+/* The narrowest phones */
+@media (max-width: 359px) {
+  .large {
+    padding-inline: 1rem;
+    font-size: 1rem;
+  }
 }
