@@ -1,9 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Icon, type IconName } from "./Icon";
 
-export type NavItem = { id: string; label: string; icon: IconName };
+export type NavItem = {
+  id: string;
+  label: string;
+  icon: IconName;
+  /** Starts a new group with this title. */
+  heading?: string;
+};
 
 /** Links to parts of the page. Marks the part you are looking at. */
 export function NavLinks({ items }: { items: NavItem[] }) {
@@ -46,10 +52,19 @@ export function NavLinks({ items }: { items: NavItem[] }) {
     };
   }, [items]);
 
-  return items.map(({ id, label, icon }) => (
-    <a key={id} href={`#${id}`} aria-current={current === id || undefined}>
-      <Icon name={icon} />
-      {label}
-    </a>
+  return items.map(({ id, label, icon, heading }) => (
+    <Fragment key={id}>
+      {heading && <p>{heading}</p>}
+      <a
+        href={`#${id}`}
+        aria-current={current === id || undefined}
+        onClick={(event) =>
+          event.currentTarget.closest<HTMLElement>("[popover]")?.hidePopover()
+        }
+      >
+        <Icon name={icon} />
+        {label}
+      </a>
+    </Fragment>
   ));
 }

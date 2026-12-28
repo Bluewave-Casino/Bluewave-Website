@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Saira } from "next/font/google";
+import { Bebas_Neue, Manrope } from "next/font/google";
 import "./globals.css";
 
-const saira = Saira({
-  variable: "--font-saira",
+const bebas = Bebas_Neue({
+  variable: "--font-bebas",
+  weight: "400",
   subsets: ["latin"],
-  axes: ["wdth"],
 });
 
-const figtree = Figtree({
-  variable: "--font-figtree",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
 });
 
@@ -20,12 +20,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#03101f",
+  themeColor: "#040817",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${saira.variable} ${figtree.variable}`}>
+    <html lang="en" className={`${bebas.variable} ${manrope.variable}`}>
       <body>{children}</body>
     </html>
   );

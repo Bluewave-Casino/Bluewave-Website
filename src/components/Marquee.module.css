@@ -1,0 +1,18 @@
+.window {
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide linear infinite;
+}
+
+.window:hover .track {
+  animation-play-state: paused;
+}
+
+.copy {
+  display: flex;
+  flex: none;
+}

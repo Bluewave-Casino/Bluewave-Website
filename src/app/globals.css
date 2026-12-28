@@ -1,21 +1,18 @@
 :root {
-  /* From the Blue Wave Gaming logo. */
-  --deep: #03101f;
-  --rail: #0a2036;
-  --felt: #0f62a8;
-  --felt-shade: #083a6b;
-  --crest: #4db5f0;
-  --mist: #c3daec;
-  --foam: #ffffff;
+  --night: #040817;
+  --panel: #0b1738;
+  --line: rgb(120 150 255 / 16%);
+  --text: #eef2ff;
+  --muted: #a3b0d6;
+  --blue: #3b9bff;
+  --gold: #f5c451;
+  --button: linear-gradient(#2f7df0, #1452cc);
 
-  /* The yellow casino chip. Only for the main action and the picked card. */
-  --chip: #ffc83d;
-  --chip-hover: #ffd971;
+  --header: 64px;
+  --sidebar: 220px;
 
-  --sidebar: 248px;
-
-  --display: var(--font-saira), system-ui, sans-serif;
-  --body: var(--font-figtree), system-ui, sans-serif;
+  --display: var(--font-bebas), Impact, sans-serif;
+  --body: var(--font-manrope), system-ui, sans-serif;
 }
 
 *,
@@ -27,43 +24,64 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: calc(var(--header) + 1rem);
+  background: var(--night);
 }
 
 body {
-  background: var(--deep);
-  color: var(--foam);
+  background: radial-gradient(
+    ellipse 70% 480px at 60% 0,
+    rgb(29 90 200 / 16%),
+    transparent
+  );
+  color: var(--text);
   font-family: var(--body);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-}
-
-h1,
-h2,
-h3 {
-  font-family: var(--display);
-  font-weight: 800;
-  line-height: 1.08;
-  text-wrap: balance;
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
 a {
   color: inherit;
 }
 
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
 :focus-visible {
-  outline: 3px solid var(--chip);
+  outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
 
-@media (min-width: 1000px) {
-  html {
-    scroll-padding-top: 0;
+/* Used by every moving row. The row holds four equal copies. */
+@keyframes slide {
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+@keyframes shine {
+  0%,
+  70% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+
+  100% {
+    transform: translateX(420%) skewX(-20deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

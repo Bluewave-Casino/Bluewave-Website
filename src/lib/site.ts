@@ -67,7 +67,17 @@ export const games: Game[] = [
   { name: "Game Room 777", art: "roulette" },
 ];
 
-export const steps = [
+/** The moving line at the very top of the page. */
+export const news = [
+  "🌊 Welcome to Blue Wave Gaming",
+  "💬 Play through Facebook Messenger",
+  `🎰 ${games.length} games to choose from`,
+  "🎡 Can't choose? Spin the wheel",
+  "🔞 18+ and USA players only",
+];
+
+/** `chat` is an example message shown on the card. */
+export const steps: { title: string; text: string; chat?: string }[] = [
   {
     title: "Pick your game",
     text: "Tap it, and we write the message for you.",
@@ -75,10 +85,12 @@ export const steps = [
   {
     title: "Send it on Messenger",
     text: "Paste the message into our Facebook chat and send it.",
+    chat: "Hi! I'd like to play Fire Kirin.",
   },
   {
     title: "Get set up and play",
     text: "We reply in the same chat and help you get started.",
+    chat: "Welcome! I'll help you get set up.",
   },
 ];
 
