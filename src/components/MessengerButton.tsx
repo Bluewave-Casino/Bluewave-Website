@@ -1,5 +1,7 @@
-import { messengerUrl } from "@/lib/site";
+"use client";
+
 import { BrandLogo } from "./BrandLogo";
+import { useContent } from "./ContentProvider";
 import styles from "./MessengerButton.module.css";
 
 type Props = {
@@ -13,20 +15,13 @@ export function MessengerButton({
   small = false,
   onClick,
 }: Props) {
+  const { messenger } = useContent().contact;
   const size = small ? styles.small : styles.large;
-
-  if (!messengerUrl) {
-    return (
-      <span className={`${styles.pending} ${size}`}>
-        Messenger link coming soon
-      </span>
-    );
-  }
 
   return (
     <a
       className={`${styles.button} ${size}`}
-      href={messengerUrl}
+      href={messenger}
       target="_blank"
       rel="noopener"
       onClick={onClick}

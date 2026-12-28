@@ -3,11 +3,11 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import crest from "@/assets/crest.webp";
-import { choices } from "@/lib/choices";
+import { choicesFrom } from "@/lib/choices";
+import { useContent } from "./ContentProvider";
 import { GamePicture } from "./GamePicture";
 import styles from "./Wheel.module.css";
 
-const slice = 360 / choices.length;
 const spinSeconds = 4;
 const lights = Array.from({ length: 24 }, (_, i) => i * 15);
 const suits = ["♦", "♥", "♣", "♠"];
@@ -19,6 +19,14 @@ const burst = Array.from({ length: 20 }, (_, i) => ({
 
 /** Picks a game at random. Calls `onPick` with null when a spin starts. */
 export function Wheel({ onPick }: { onPick: (index: number | null) => void }) {
+  const choices = choicesFrom(useContent().games);
+  const slice = 360 / choices.length;
+  const colors = choices.map((_, index) => {
+    // With an odd number, the last slice would match the first one next to it.
+    const odd = choices.length % 2 === 1 && index === choices.length - 1;
+    const color = odd ? "#10225a" : index % 2 ? "#17307a" : "#0a1436";
+    return `${color} ${index * slice}deg ${(index + 1) * slice}deg`;
+  });
   const [angle, setAngle] = useState(0);
   const [spinning, setSpinning] = useState(false);
   const [landed, setLanded] = useState<number | null>(null);
@@ -64,6 +72,7 @@ export function Wheel({ onPick }: { onPick: (index: number | null) => void }) {
           <div
             className={styles.wheel}
             style={{
+              background: `conic-gradient(${colors.join()})`,
               transform: `rotate(${angle}deg)`,
               transitionDuration: `${spinSeconds}s`,
             }}
@@ -75,7 +84,10 @@ export function Wheel({ onPick }: { onPick: (index: number | null) => void }) {
                 className={styles.slice}
                 style={{ transform: `rotate(${(index + 0.5) * slice}deg)` }}
               >
-                <span className={styles.prize}>
+                <span
+                  className={styles.prize}
+                  style={{ width: `${Math.min(15, 180 / choices.length)}%` }}
+                >
                   <GamePicture game={game} sizes="60px" />
                 </span>
               </span>

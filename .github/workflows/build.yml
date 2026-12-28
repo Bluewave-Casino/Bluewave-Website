@@ -1,0 +1,27 @@
+# Checks and packs the website on every push. The VPS gets it with ./update.sh in
+# Bluewave-Backend. GitHub makes its own short-lived key, so there is no secret
+# to store here.
+name: Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ghcr.io/bluewave-casino/bluewave-website
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm run lint
+      - run: docker build --pull -t "$IMAGE:latest" .
+      - name: Send the image to GitHub
+        if: github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:latest"

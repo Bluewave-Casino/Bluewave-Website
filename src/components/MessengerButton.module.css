@@ -1,5 +1,4 @@
-.button,
-.pending {
+.button {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -63,10 +62,6 @@
     inset 0 1px 0 rgb(255 255 255 / 45%),
     0 6px 20px rgb(37 211 102 / 30%);
   color: #04240f;
-}
-
-.pending {
-  border: 1px dashed var(--blue);
 }
 
 @keyframes shine {

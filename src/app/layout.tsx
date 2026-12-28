@@ -5,11 +5,12 @@ import Link from "next/link";
 import crest from "@/assets/crest.webp";
 import logo from "@/assets/logo.webp";
 import { BrandLogo } from "@/components/BrandLogo";
+import { ContentProvider } from "@/components/ContentProvider";
 import { Icon } from "@/components/Icon";
 import { Marquee } from "@/components/Marquee";
 import { MessengerButton } from "@/components/MessengerButton";
 import { NavLinks, type NavItem } from "@/components/NavLinks";
-import { messengerUrl, news } from "@/lib/site";
+import { getContent } from "@/lib/content";
 import "./globals.css";
 import styles from "./site.module.css";
 
@@ -76,7 +77,9 @@ function Menu() {
   );
 }
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { contact, games, cashout, news } = await getContent();
+
   return (
     <html
       lang="en"
@@ -84,88 +87,88 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
     >
       <body>
-        {/* Covers the page for a moment, then fades by itself. */}
-        <div className={styles.loader} aria-hidden="true">
-          <span />
-          <Image src={logo} alt="" sizes="150px" preload />
-        </div>
-
-        <Marquee className={styles.news} seconds={40}>
-          {news.map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </Marquee>
-
-        <header className={styles.header}>
-          <button
-            type="button"
-            className={styles.burger}
-            popoverTarget="menu"
-            aria-label="Menu"
-          >
-            <Icon name="menu" />
-          </button>
-          <Brand />
-          <div className={styles.headerActions}>
-            <Link className={styles.ghost} href="/contact">
-              Contact us
-            </Link>
-            <MessengerButton small>Message us</MessengerButton>
+        <ContentProvider value={{ contact, games, cashout }}>
+          {/* Covers the page for a moment, then fades by itself. */}
+          <div className={styles.loader} aria-hidden="true">
+            <span />
+            <Image src={logo} alt="" sizes="150px" preload />
           </div>
-        </header>
 
-        {/* Phone and tablet: opens from the menu button */}
-        <div id="menu" popover="auto" className={styles.drawer}>
-          <Menu />
-        </div>
+          <Marquee className={styles.news} seconds={40}>
+            {news.map(({ text }, index) => (
+              <span key={index}>
+                {text.replace("{games}", String(games.length))}
+              </span>
+            ))}
+          </Marquee>
 
-        <div className={styles.layout}>
-          <aside className={styles.sidebar}>
+          <header className={styles.header}>
+            <button
+              type="button"
+              className={styles.burger}
+              popoverTarget="menu"
+              aria-label="Menu"
+            >
+              <Icon name="menu" />
+            </button>
+            <Brand />
+            <div className={styles.headerActions}>
+              <Link className={styles.ghost} href="/contact">
+                Contact us
+              </Link>
+              <MessengerButton small>Message us</MessengerButton>
+            </div>
+          </header>
+
+          {/* Phone and tablet: opens from the menu button */}
+          <div id="menu" popover="auto" className={styles.drawer}>
             <Menu />
-          </aside>
+          </div>
 
-          <main className={styles.main}>{children}</main>
-        </div>
+          <div className={styles.layout}>
+            <aside className={styles.sidebar}>
+              <Menu />
+            </aside>
 
-        <footer className={styles.footer}>
-          <Brand />
-          <nav aria-label="Footer">
-            <Link href="/contact">Contact us</Link>
-            <Link href="/games">Games</Link>
-            <Link href="/bonuses">Bonuses</Link>
-            <Link href="/how-to-play">How to play</Link>
-            <Link href="/questions">Questions</Link>
-            <Link href="/questions#play-responsibly">Play responsibly</Link>
-          </nav>
-          <p>© 2026 Blue Wave Gaming, 18+</p>
-        </footer>
+            <main className={styles.main}>{children}</main>
+          </div>
 
-        {messengerUrl && (
+          <footer className={styles.footer}>
+            <Brand />
+            <nav aria-label="Footer">
+              <Link href="/contact">Contact us</Link>
+              <Link href="/games">Games</Link>
+              <Link href="/bonuses">Bonuses</Link>
+              <Link href="/how-to-play">How to play</Link>
+              <Link href="/questions">Questions</Link>
+              <Link href="/questions#play-responsibly">Play responsibly</Link>
+            </nav>
+            <p>© 2026 Blue Wave Gaming, 18+</p>
+          </footer>
+
           <a
             className={styles.chat}
-            href={messengerUrl}
+            href={contact.messenger}
             target="_blank"
             rel="noopener"
             aria-label="Chat on Messenger"
           >
             <BrandLogo name="messenger" size={30} plain />
           </a>
-        )}
 
-        <nav className={styles.tabs} aria-label="Quick links">
-          <NavLinks items={tabs} />
-          {messengerUrl && (
+          <nav className={styles.tabs} aria-label="Quick links">
+            <NavLinks items={tabs} />
             <a
               className={styles.messageTab}
-              href={messengerUrl}
+              href={contact.messenger}
               target="_blank"
               rel="noopener"
             >
               <BrandLogo name="messenger" plain />
               Message
             </a>
-          )}
-        </nav>
+          </nav>
+        </ContentProvider>
       </body>
     </html>
   );

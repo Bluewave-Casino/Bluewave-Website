@@ -24,7 +24,6 @@
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 50%;
-  background: repeating-conic-gradient(#0a1436 0 30deg, #17307a 30deg 60deg);
   box-shadow: inset 0 0 40px rgb(0 0 0 / 60%);
   transition: transform cubic-bezier(0.12, 0.75, 0.12, 1);
 }
@@ -38,8 +37,8 @@
   position: absolute;
   top: 5.5%;
   left: 50%;
-  width: 15%;
-  margin-left: -7.5%;
+  /* The width is in Wheel.tsx, because it depends on the number of games. */
+  transform: translateX(-50%);
   overflow: hidden;
   border-radius: 10px;
 }

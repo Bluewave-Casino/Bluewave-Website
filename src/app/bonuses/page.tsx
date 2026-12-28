@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Calculator } from "@/components/Calculator";
 import { Contacts } from "@/components/Contacts";
 import { Offers } from "@/components/Offers";
-import { cashoutRules, freePlay } from "@/lib/site";
+import { cashoutRules, maximumFor, money } from "@/lib/cashout";
+import { getContent } from "@/lib/content";
 import styles from "../site.module.css";
 
 export const metadata: Metadata = {
@@ -11,7 +12,12 @@ export const metadata: Metadata = {
     "Sign-up and referral bonuses, free play, and the cashout rules at Blue Wave Gaming.",
 };
 
-export default function Bonuses() {
+export default async function Bonuses() {
+  const { cashout, freePlay } = await getContent();
+  const { deposit, signUpBonus } = cashout;
+  const load = deposit * (1 + signUpBonus / 100);
+  const maximum = maximumFor(deposit, cashout);
+
   return (
     <>
       <section className={styles.section}>
@@ -22,7 +28,7 @@ export default function Bonuses() {
       <section className={styles.section}>
         <h2 className={styles.title}>Cashout rules</h2>
         <dl className={styles.rules}>
-          {cashoutRules.map(({ name, value, text }) => (
+          {cashoutRules(cashout).map(({ name, value, text }) => (
             <div key={name}>
               <dt>{name}</dt>
               <dd>
@@ -36,10 +42,15 @@ export default function Bonuses() {
           <b>Deposit</b> is the money you send us. <b>Loaded amount</b> is what
           we put in your game.
         </p>
-        <p className={styles.note}>
-          <b>Example with the 50% sign-up bonus:</b> you send $20 and we load
-          $30. You can cash out once you reach $90, up to $240.
-        </p>
+        {signUpBonus > 0 && (
+          <p className={styles.note}>
+            <b>Example with the {signUpBonus}% sign-up bonus:</b> you send{" "}
+            {money(deposit)} and we load {money(load)}. You can cash out once
+            you reach {money(load * cashout.minimum)}
+            {maximum === "No maximum" ? ", with no maximum" : `, up to ${maximum}`}
+            .
+          </p>
+        )}
       </section>
 
       <section id="calculator" className={styles.section}>
@@ -56,11 +67,11 @@ export default function Bonuses() {
       <section className={styles.section}>
         <h2 className={styles.title}>Free play</h2>
         <dl className={styles.rules}>
-          {freePlay.map(({ reach, cashout }) => (
-            <div key={reach}>
+          {freePlay.map(({ reach, cashout: amount }, index) => (
+            <div key={index}>
               <dt>Reach {reach} in the game</dt>
               <dd>
-                <b>Cash out {cashout}</b>
+                <b>Cash out {amount}</b>
               </dd>
             </div>
           ))}

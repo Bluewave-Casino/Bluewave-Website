@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { rates } from "@/lib/site";
+import { maximumFor, money } from "@/lib/cashout";
+import { useContent } from "./ContentProvider";
 import { MessengerButton } from "./MessengerButton";
 import { WhatsAppButton } from "./WhatsAppButton";
 import styles from "./Calculator.module.css";
@@ -13,13 +14,6 @@ function read(typed: string) {
   const amount = Math.round(Number(typed) * 100) / 100;
   return amount > 0 && amount <= largest ? amount : null;
 }
-
-const money = (amount: number) =>
-  amount.toLocaleString("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-  });
 
 function Amount({
   id,
@@ -59,20 +53,13 @@ function Amount({
 
 /** Shows the cashout limits for a deposit and the amount loaded in the game. */
 export function Calculator() {
-  const [depositText, setDepositText] = useState("20");
-  const [loadText, setLoadText] = useState("22");
+  const { cashout: rates } = useContent();
+  const [depositText, setDepositText] = useState(String(rates.deposit));
+  const [loadText, setLoadText] = useState(String(rates.load));
   const deposit = read(depositText);
   const load = read(loadText);
   // We never load less than the player sends.
   const tooLow = deposit !== null && load !== null && load < deposit;
-
-  let maximum = "–";
-  if (deposit !== null) {
-    maximum =
-      deposit > rates.noMaximumOver
-        ? "No maximum"
-        : money(deposit * rates.maximum);
-  }
 
   return (
     <div className={styles.frame}>
@@ -104,7 +91,7 @@ export function Calculator() {
           </div>
           <div>
             <dt>Maximum cashout</dt>
-            <dd>{maximum}</dd>
+            <dd>{deposit === null ? "–" : maximumFor(deposit, rates)}</dd>
           </div>
         </dl>
 

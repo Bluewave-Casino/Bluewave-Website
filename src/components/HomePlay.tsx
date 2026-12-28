@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import styles from "@/app/site.module.css";
-import { choices } from "@/lib/choices";
-import { games } from "@/lib/site";
+import { choicesFrom } from "@/lib/choices";
+import { useContent } from "./ContentProvider";
 import { GameCards } from "./GameCards";
 import { GamePicture } from "./GamePicture";
 import { Headline } from "./Headline";
@@ -16,6 +16,7 @@ import { WhatsAppButton } from "./WhatsAppButton";
 
 /** The home page. `children` sits between the wheel and the games. */
 export function HomePlay({ children }: { children: ReactNode }) {
+  const { games } = useContent();
   const [picked, setPicked] = useState<number | null>(null);
 
   return (
@@ -61,7 +62,7 @@ export function HomePlay({ children }: { children: ReactNode }) {
       </section>
 
       <MessageBar
-        choice={picked === null ? null : choices[picked]}
+        choice={picked === null ? null : choicesFrom(games)[picked]}
         onClear={() => setPicked(null)}
       />
     </>

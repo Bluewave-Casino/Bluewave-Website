@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Contacts } from "@/components/Contacts";
 import { GamePicture } from "@/components/GamePicture";
-import { games, steps } from "@/lib/site";
+import { getContent } from "@/lib/content";
 import styles from "../site.module.css";
 
 export const metadata: Metadata = {
@@ -9,14 +9,16 @@ export const metadata: Metadata = {
   description: "Pick a game, send us one message and get set up to play.",
 };
 
-export default function HowToPlay() {
+export default async function HowToPlay() {
+  const { games, steps } = await getContent();
+
   return (
     <>
       <section className={styles.section}>
         <h1 className={styles.title}>How to play</h1>
         <ol className={styles.stories}>
           {steps.map(({ title, text, chat }, index) => (
-            <li key={title} className={styles.story}>
+            <li key={index} className={styles.story}>
               <div className={styles.scene} aria-hidden="true">
                 {chat ? (
                   <span className={index === 1 ? styles.you : styles.us}>

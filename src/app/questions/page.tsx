@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Contacts } from "@/components/Contacts";
-import { questions } from "@/lib/site";
+import { getContent } from "@/lib/content";
 import styles from "../site.module.css";
 
 export const metadata: Metadata = {
@@ -9,14 +9,16 @@ export const metadata: Metadata = {
     "Who can play, how to reach us, and how to know it is the real Blue Wave.",
 };
 
-export default function Questions() {
+export default async function Questions() {
+  const { questions } = await getContent();
+
   return (
     <>
       <section className={styles.section}>
         <h1 className={styles.title}>Questions</h1>
         <div className={styles.questions}>
-          {questions.map(({ question, answer }) => (
-            <details key={question}>
+          {questions.map(({ question, answer }, index) => (
+            <details key={index}>
               <summary>{question}</summary>
               <p>{answer}</p>
             </details>

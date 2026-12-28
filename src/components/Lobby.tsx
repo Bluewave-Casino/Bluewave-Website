@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { choices } from "@/lib/choices";
+import { choicesFrom } from "@/lib/choices";
+import { useContent } from "./ContentProvider";
 import { GameCards } from "./GameCards";
 import { MessageBar } from "./MessageBar";
 import { Wheel } from "./Wheel";
@@ -9,6 +10,7 @@ import styles from "./Lobby.module.css";
 
 /** The game cards and the wheel. Both write the message for you. */
 export function Lobby() {
+  const { games } = useContent();
   const [picked, setPicked] = useState<number | null>(null);
 
   return (
@@ -36,7 +38,7 @@ export function Lobby() {
       </section>
 
       <MessageBar
-        choice={picked === null ? null : choices[picked]}
+        choice={picked === null ? null : choicesFrom(games)[picked]}
         onClear={() => setPicked(null)}
       />
     </>

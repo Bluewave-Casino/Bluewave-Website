@@ -1,4 +1,5 @@
-import { choices } from "@/lib/choices";
+import { choicesFrom } from "@/lib/choices";
+import { useContent } from "./ContentProvider";
 import { GamePicture } from "./GamePicture";
 import styles from "./Lobby.module.css";
 
@@ -6,12 +7,14 @@ import styles from "./Lobby.module.css";
 export function GameCards({
   picked,
   onPick,
-  count = choices.length,
+  count,
 }: {
   picked: number | null;
   onPick: (index: number | null) => void;
   count?: number;
 }) {
+  const choices = choicesFrom(useContent().games);
+
   return (
     <ul className={styles.grid}>
       {choices.slice(0, count).map(({ name, game }, index) => (
