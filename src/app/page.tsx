@@ -10,7 +10,7 @@ export default function Home() {
       <section className={styles.section}>
         <div className={styles.titleRow}>
           <h2 className={styles.title}>Bonuses</h2>
-          <Link href="/bonuses">See the cashout rules</Link>
+          <Link href="/bonuses#calculator">Try the cashout calculator</Link>
         </div>
         <Offers />
       </section>

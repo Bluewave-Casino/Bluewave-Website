@@ -14,6 +14,7 @@ npm run lint
 - `src/app/contact`, `games`, `bonuses`, `how-to-play`, `questions`: the other pages
 - `src/app/layout.tsx`: header, menus, footer, site title and fonts
 - `src/app/site.module.css`: styles shared by the pages
+- `src/components/Calculator.tsx`: cashout calculator
 - `src/components/Contacts.tsx`: contact cards
 - `src/app/globals.css`: brand colors
 - `src/components/GameArt.tsx`: drawings on the game cards

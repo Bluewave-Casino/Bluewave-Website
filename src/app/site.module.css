@@ -245,6 +245,8 @@
 
 .main {
   min-width: 0;
+  /* The turning wheel reaches past the edge on phones. */
+  overflow-x: clip;
   min-height: 70dvh;
   max-width: 1320px;
   padding: 1.1rem 1rem 3rem;

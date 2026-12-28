@@ -129,6 +129,19 @@ export const offers = [
   },
 ];
 
+/**
+ * The numbers the cashout calculator uses. If you change them, also change the
+ * offers, the rules, the cashout question and the example on the bonuses page.
+ */
+export const rates = {
+  /** Times the loaded amount. */
+  minimum: 3,
+  /** Times the deposit. */
+  maximum: 12,
+  /** Deposits above this many dollars have no maximum. */
+  noMaximumOver: 50,
+};
+
 export const cashoutRules = [
   {
     name: "Minimum cashout",
@@ -143,7 +156,7 @@ export const cashoutRules = [
   {
     name: "Deposit more than $50",
     value: "No maximum",
-    text: "cash out as much as you win",
+    text: "on cashouts",
   },
 ];
 

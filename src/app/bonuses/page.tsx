@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Calculator } from "@/components/Calculator";
 import { Contacts } from "@/components/Contacts";
 import { Offers } from "@/components/Offers";
 import { cashoutRules, freePlay } from "@/lib/site";
@@ -36,8 +37,19 @@ export default function Bonuses() {
           we put in your game.
         </p>
         <p className={styles.note}>
-          <b>Example:</b> you send $20 and we load $30. You can cash out once
-          you reach $90, up to $240.
+          <b>Example with the 50% sign-up bonus:</b> you send $20 and we load
+          $30. You can cash out once you reach $90, up to $240.
+        </p>
+      </section>
+
+      <section id="calculator" className={styles.section}>
+        <h2 className={styles.title}>Cashout calculator</h2>
+        <p className={styles.lead}>
+          Type your deposit and the amount loaded in your game.
+        </p>
+        <Calculator />
+        <p className={styles.note}>
+          These are the limits, not a promise that you will win.
         </p>
       </section>
 
