@@ -1,0 +1,35 @@
+.offers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.offers li {
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid rgb(245 196 81 / 40%);
+  border-radius: 16px;
+  background: linear-gradient(120deg, #12275f, #0a1538 70%);
+}
+
+.offers strong {
+  display: block;
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 3.2rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.offers h3 {
+  margin-top: 0.35rem;
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.offers p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}

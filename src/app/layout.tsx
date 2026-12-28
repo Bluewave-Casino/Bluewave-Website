@@ -38,6 +38,7 @@ const menu: NavItem[] = [
   { href: "/", label: "Home", icon: "home" },
   { href: "/contact", label: "Contact us", icon: "chat" },
   { href: "/games", label: "Games", icon: "games" },
+  { href: "/bonuses", label: "Bonuses", icon: "gift" },
   { href: "/how-to-play", label: "How to play", icon: "steps", heading: "Help" },
   { href: "/questions", label: "Questions", icon: "questions" },
 ];
@@ -131,6 +132,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <nav aria-label="Footer">
             <Link href="/contact">Contact us</Link>
             <Link href="/games">Games</Link>
+            <Link href="/bonuses">Bonuses</Link>
             <Link href="/how-to-play">How to play</Link>
             <Link href="/questions">Questions</Link>
             <Link href="/questions#play-responsibly">Play responsibly</Link>

@@ -9,9 +9,9 @@ npm run build  # production build
 npm run lint
 ```
 
-- `src/lib/site.ts`: Messenger link, contacts, games, top line, steps and questions
+- `src/lib/site.ts`: Messenger link, contacts, games, bonuses, cashout rules, top line, steps and questions
 - `src/app/page.tsx`: home page
-- `src/app/contact`, `games`, `how-to-play`, `questions`: the other pages
+- `src/app/contact`, `games`, `bonuses`, `how-to-play`, `questions`: the other pages
 - `src/app/layout.tsx`: header, menus, footer, site title and fonts
 - `src/app/site.module.css`: styles shared by the pages
 - `src/components/Contacts.tsx`: contact cards

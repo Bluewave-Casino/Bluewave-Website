@@ -378,6 +378,40 @@
   color: var(--text);
 }
 
+.rules {
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.rules div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 1.5rem;
+  padding: 0.95rem 1.1rem;
+}
+
+.rules div + div {
+  border-top: 1px solid var(--line);
+}
+
+.rules dt {
+  font-weight: 700;
+}
+
+.rules dd {
+  color: var(--muted);
+}
+
+.rules b {
+  margin-right: 0.4rem;
+  color: var(--gold);
+  font-size: 1.1875rem;
+}
+
 .titleRow {
   display: flex;
   align-items: baseline;

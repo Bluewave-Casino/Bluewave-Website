@@ -110,9 +110,52 @@ export const games: Game[] = [
   { name: "Game Room 777", art: "roulette" },
 ];
 
+/** The big offers on the home page and the bonuses page. */
+export const offers = [
+  {
+    figure: "50%",
+    title: "Sign-up bonus",
+    text: "Extra when you join us.",
+  },
+  {
+    figure: "50%",
+    title: "Referral bonus",
+    text: "Bring a friend and get 50% of what they deposit.",
+  },
+  {
+    figure: "No limit",
+    title: "Unlimited cashout",
+    text: "When you deposit more than $50.",
+  },
+];
+
+export const cashoutRules = [
+  {
+    name: "Minimum cashout",
+    value: "3x",
+    text: "the loaded amount",
+  },
+  {
+    name: "Maximum cashout",
+    value: "12x",
+    text: "your deposit",
+  },
+  {
+    name: "Deposit more than $50",
+    value: "No maximum",
+    text: "cash out as much as you win",
+  },
+];
+
+export const freePlay = [
+  { reach: "40", cashout: "$10" },
+  { reach: "80", cashout: "$20" },
+];
+
 /** The moving line at the very top of the page. */
 export const news = [
   "🌊 Welcome to Blue Wave Gaming",
+  "🎁 50% sign-up bonus",
   "💬 Message us on Messenger or WhatsApp",
   `🎰 ${games.length} games to choose from`,
   "🎡 Can't choose? Spin the wheel",
@@ -152,6 +195,11 @@ export const questions = [
     question: "How do I know I'm talking to the real Blue Wave?",
     answer:
       "Use the Messenger buttons and the contact links on this site. They open our own accounts. Other Facebook profiles can have similar names, so don't search for us by name.",
+  },
+  {
+    question: "How do cashouts work?",
+    answer:
+      "The minimum cashout is 3x the amount we load in your game. The maximum is 12x your deposit, and there is no maximum when you deposit more than $50. Free play has its own amounts. See the Bonuses page.",
   },
   {
     question: "What if my game isn't listed?",
