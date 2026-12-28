@@ -1,4 +1,5 @@
 import { messengerUrl } from "@/lib/site";
+import { BrandLogo } from "./BrandLogo";
 import styles from "./MessengerButton.module.css";
 
 type Props = {
@@ -30,6 +31,7 @@ export function MessengerButton({
       rel="noopener"
       onClick={onClick}
     >
+      <BrandLogo name="messenger" size={small ? 18 : 22} plain />
       {children}
     </a>
   );

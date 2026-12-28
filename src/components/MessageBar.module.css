@@ -1,0 +1,57 @@
+/* Sits above the page so the message is always in reach. */
+.bar {
+  position: fixed;
+  z-index: 30;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 0.9rem 1.25rem calc(0.9rem + env(safe-area-inset-bottom));
+  border-top: 2px solid var(--gold);
+  background: #0a1536;
+  animation: rise 250ms ease-out;
+}
+
+.message span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.message strong {
+  font-size: 1.0625rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.clear {
+  padding: 0.65rem 0.9rem;
+  border: 0;
+  background: none;
+  font-weight: 700;
+}
+
+.clear:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* Leave the side menu uncovered. */
+@media (min-width: 1000px) {
+  .bar {
+    left: var(--sidebar);
+  }
+}

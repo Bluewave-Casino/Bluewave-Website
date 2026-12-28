@@ -9,12 +9,55 @@ import milkyWay from "@/assets/games/milky-way.webp";
 import orionStars from "@/assets/games/orion-stars.webp";
 import yolo777 from "@/assets/games/yolo-777.webp";
 import type { ArtName } from "@/components/GameArt";
+import type { BrandName } from "@/components/BrandLogo";
 
 /**
  * Your Facebook Messenger link, for example "https://m.me/your-page-name".
  * While this is empty, the buttons say the link is coming soon.
  */
 export const messengerUrl: string = "https://m.me/61593578620332";
+
+/** Your WhatsApp link: https://wa.me/ and the number with its country code. */
+export const whatsappUrl = "https://wa.me/15804400627";
+
+/** Every way to reach you, in the order the cards appear. */
+export const contacts: {
+  label: string;
+  detail: string;
+  /** The words on the button. */
+  action: string;
+  url: string;
+  logo: BrandName;
+}[] = [
+  {
+    label: "Messenger",
+    detail: "Our main chat",
+    action: "Message",
+    url: messengerUrl,
+    logo: "messenger",
+  },
+  {
+    label: "WhatsApp",
+    detail: "+1 (580) 440-0627",
+    action: "Chat",
+    url: whatsappUrl,
+    logo: "whatsapp",
+  },
+  {
+    label: "Facebook page",
+    detail: "Blue Edge Casino",
+    action: "Visit",
+    url: "https://www.facebook.com/profile.php?id=61588853343099",
+    logo: "facebook",
+  },
+  {
+    label: "Backup Facebook",
+    detail: "If you can't reach our main account",
+    action: "Visit",
+    url: "https://www.facebook.com/profile.php?id=61596539992861",
+    logo: "facebook",
+  },
+];
 
 export type Game = {
   name: string;
@@ -70,7 +113,7 @@ export const games: Game[] = [
 /** The moving line at the very top of the page. */
 export const news = [
   "🌊 Welcome to Blue Wave Gaming",
-  "💬 Play through Facebook Messenger",
+  "💬 Message us on Messenger or WhatsApp",
   `🎰 ${games.length} games to choose from`,
   "🎡 Can't choose? Spin the wheel",
   "🔞 18+ and USA players only",
@@ -108,7 +151,7 @@ export const questions = [
   {
     question: "How do I know I'm talking to the real Blue Wave?",
     answer:
-      "Use the Messenger buttons on this site. They open our own chat. Other Facebook profiles can have similar names, so don't search for us by name.",
+      "Use the Messenger buttons and the contact links on this site. They open our own accounts. Other Facebook profiles can have similar names, so don't search for us by name.",
   },
   {
     question: "What if my game isn't listed?",

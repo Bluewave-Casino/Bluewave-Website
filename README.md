@@ -9,12 +9,18 @@ npm run build  # production build
 npm run lint
 ```
 
-- `src/lib/site.ts`: Messenger link, games, top line, steps and questions
+- `src/lib/site.ts`: Messenger link, contacts, games, top line, steps and questions
 - `src/app/page.tsx`: home page
-- `src/app/layout.tsx`: page title, description and fonts
+- `src/app/contact`, `games`, `how-to-play`, `questions`: the other pages
+- `src/app/layout.tsx`: header, menus, footer, site title and fonts
+- `src/app/site.module.css`: styles shared by the pages
+- `src/components/Contacts.tsx`: contact cards
 - `src/app/globals.css`: brand colors
 - `src/components/GameArt.tsx`: drawings on the game cards
-- `src/components/Lobby.tsx`: game cards, the wheel and the message bar
+- `src/components/HomePlay.tsx`: home page with the wheel and six games
+- `src/components/Lobby.tsx`: games page
+- `src/components/Wheel.tsx`, `GameCards.tsx`, `MessageBar.tsx`: parts both pages use
+- `src/components/BrandLogo.tsx`: Messenger, WhatsApp and Facebook logos
 - `src/components/Marquee.tsx`: moving rows
 - `src/components/Headline.tsx`: changing headline
 - `src/components/NavLinks.tsx`: side menu and phone tabs
