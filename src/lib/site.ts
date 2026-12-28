@@ -31,7 +31,8 @@ export const contacts: {
   {
     label: "Messenger",
     detail: "Our main chat",
-    links: [{ action: "Message", url: messengerUrl }],
+    // The Facebook account's own chat, not the page's.
+    links: [{ action: "Message", url: "https://m.me/61593578620332" }],
     logo: "messenger",
   },
   {
