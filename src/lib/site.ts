@@ -24,37 +24,43 @@ export const whatsappUrl = "https://wa.me/15804400627";
 export const contacts: {
   label: string;
   detail: string;
-  /** The words on the button. */
-  action: string;
-  url: string;
+  /** The buttons. Tapping the card opens the first one. */
+  links: { action: string; url: string }[];
   logo: BrandName;
 }[] = [
   {
     label: "Messenger",
     detail: "Our main chat",
-    action: "Message",
-    url: messengerUrl,
+    links: [{ action: "Message", url: messengerUrl }],
     logo: "messenger",
   },
   {
     label: "WhatsApp",
     detail: "+1 (580) 440-0627",
-    action: "Chat",
-    url: whatsappUrl,
+    links: [{ action: "Chat", url: whatsappUrl }],
     logo: "whatsapp",
   },
   {
     label: "Facebook page",
     detail: "Blue Edge Casino",
-    action: "Visit",
-    url: "https://www.facebook.com/profile.php?id=61588853343099",
+    links: [
+      { action: "Message", url: "https://m.me/61588853343099" },
+      {
+        action: "Visit",
+        url: "https://www.facebook.com/profile.php?id=61588853343099",
+      },
+    ],
     logo: "facebook",
   },
   {
     label: "Backup Facebook",
     detail: "If you can't reach our main account",
-    action: "Visit",
-    url: "https://www.facebook.com/profile.php?id=61596539992861",
+    links: [
+      {
+        action: "Visit",
+        url: "https://www.facebook.com/profile.php?id=61596539992861",
+      },
+    ],
     logo: "facebook",
   },
 ];
