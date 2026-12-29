@@ -717,6 +717,17 @@
   }
 }
 
+/* Room for the whole button beside the logo */
+@media (max-width: 429px) {
+  .header {
+    padding-inline: 1rem;
+  }
+
+  .headerActions svg {
+    display: none;
+  }
+}
+
 /* The narrowest phones */
 @media (max-width: 359px) {
   .header {
@@ -729,8 +740,8 @@
     font-size: 1.4rem;
   }
 
-  .headerActions svg {
-    display: none;
+  .headerActions a {
+    padding-inline: 0.5rem;
   }
 
   .heroActions a {

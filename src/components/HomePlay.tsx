@@ -4,15 +4,14 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import styles from "@/app/site.module.css";
 import { choicesFrom } from "@/lib/choices";
+import { AppButton } from "./AppButton";
 import { useContent } from "./ContentProvider";
 import { GameCards } from "./GameCards";
 import { GamePicture } from "./GamePicture";
 import { Headline } from "./Headline";
 import { Marquee } from "./Marquee";
 import { MessageBar } from "./MessageBar";
-import { MessengerButton } from "./MessengerButton";
 import { Wheel } from "./Wheel";
-import { WhatsAppButton } from "./WhatsAppButton";
 
 /** The home page. `children` sits between the wheel and the games. */
 export function HomePlay({ children }: { children: ReactNode }) {
@@ -31,8 +30,7 @@ export function HomePlay({ children }: { children: ReactNode }) {
               and play.
             </p>
             <div className={styles.heroActions}>
-              <MessengerButton />
-              <WhatsAppButton />
+              <AppButton />
             </div>
           </div>
           <div className={styles.heroWheel}>

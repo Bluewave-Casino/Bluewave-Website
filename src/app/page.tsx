@@ -9,6 +9,10 @@ export default function Home() {
   return (
     <HomePlay>
       <section className={styles.section}>
+        <GetApp heading="h2" />
+      </section>
+
+      <section className={styles.section}>
         <div className={styles.titleRow}>
           <h2 className={styles.title}>Bonuses</h2>
           <Link href="/bonuses#calculator">Try the cashout calculator</Link>
@@ -22,14 +26,6 @@ export default function Home() {
           Send us one message and we&apos;ll help you get set up to play.
         </p>
         <Contacts />
-      </section>
-
-      <section className={styles.section}>
-        <h2 className={styles.title}>Get the app</h2>
-        <p className={styles.lead}>
-          Chat with us, spin the free wheel and know when we reply.
-        </p>
-        <GetApp />
       </section>
     </HomePlay>
   );

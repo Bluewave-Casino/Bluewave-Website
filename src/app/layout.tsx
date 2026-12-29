@@ -4,11 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import crest from "@/assets/crest.webp";
 import logo from "@/assets/logo.webp";
+import { AppButton } from "@/components/AppButton";
 import { BrandLogo } from "@/components/BrandLogo";
 import { ContentProvider } from "@/components/ContentProvider";
 import { Icon } from "@/components/Icon";
 import { Marquee } from "@/components/Marquee";
-import { MessengerButton } from "@/components/MessengerButton";
 import { NavLinks, type NavItem } from "@/components/NavLinks";
 import { getContent } from "@/lib/content";
 import "./globals.css";
@@ -71,7 +71,7 @@ function Menu() {
         <NavLinks items={menu} />
       </nav>
       <div className={styles.menuFoot}>
-        <MessengerButton small>Message us</MessengerButton>
+        <AppButton small />
         <p>18+ only. USA players only.</p>
       </div>
     </>
@@ -117,7 +117,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               <Link className={styles.ghost} href="/contact">
                 Contact us
               </Link>
-              <MessengerButton small>Message us</MessengerButton>
+              <AppButton small />
             </div>
           </header>
 
