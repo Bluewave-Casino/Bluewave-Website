@@ -37,7 +37,7 @@
   position: absolute;
   top: 5.5%;
   left: 50%;
-  /* The width is in Wheel.tsx, because it depends on the number of games. */
+  width: 15.5%;
   transform: translateX(-50%);
   overflow: hidden;
   border-radius: 10px;

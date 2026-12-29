@@ -11,7 +11,7 @@ import { GamePicture } from "./GamePicture";
 import { Headline } from "./Headline";
 import { Marquee } from "./Marquee";
 import { MessageBar } from "./MessageBar";
-import { Wheel } from "./Wheel";
+import { MoneyWheel } from "./MoneyWheel";
 
 /** The home page. `children` sits between the wheel and the games. */
 export function HomePlay({ children }: { children: ReactNode }) {
@@ -26,18 +26,14 @@ export function HomePlay({ children }: { children: ReactNode }) {
             <p className={styles.kicker}>Blue Wave Gaming</p>
             <Headline />
             <p className={styles.heroLead}>
-              Spin the wheel or tap a game. We write the message, you send it
-              and play.
+              Tap a game and we write the message. You send it and play.
             </p>
             <div className={styles.heroActions}>
               <AppButton />
             </div>
           </div>
           <div className={styles.heroWheel}>
-            <Wheel onPick={setPicked} />
-            <p className={styles.wheelNote}>
-              Just picks a game: no bet and no prize.
-            </p>
+            <MoneyWheel />
           </div>
         </div>
         <Marquee className={styles.strip} seconds={50}>

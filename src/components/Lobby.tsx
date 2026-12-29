@@ -5,10 +5,10 @@ import { choicesFrom } from "@/lib/choices";
 import { useContent } from "./ContentProvider";
 import { GameCards } from "./GameCards";
 import { MessageBar } from "./MessageBar";
-import { Wheel } from "./Wheel";
+import { MoneyWheel } from "./MoneyWheel";
 import styles from "./Lobby.module.css";
 
-/** The game cards and the wheel. Both write the message for you. */
+/** The game cards, which write the message for you, and the wheel. */
 export function Lobby() {
   const { games } = useContent();
   const [picked, setPicked] = useState<number | null>(null);
@@ -26,15 +26,14 @@ export function Lobby() {
       </section>
 
       <section id="wheel" className={styles.wheelSection}>
-        <p className={styles.tag}>Can&apos;t choose?</p>
+        <p className={styles.tag}>Feeling lucky?</p>
         <h2 className={styles.wheelTitle}>
           Spin <span>&amp;</span> play
         </h2>
         <p className={styles.lead}>
-          Let the wheel pick your game. It&apos;s just for fun: no bet and no
-          prize.
+          Give it a spin and see where it lands.
         </p>
-        <Wheel onPick={setPicked} />
+        <MoneyWheel />
       </section>
 
       <MessageBar

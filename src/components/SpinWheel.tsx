@@ -1,11 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import crest from "@/assets/crest.webp";
-import { choicesFrom } from "@/lib/choices";
-import { useContent } from "./ContentProvider";
-import { GamePicture } from "./GamePicture";
 import styles from "./Wheel.module.css";
 
 const spinSeconds = 4;
@@ -17,32 +14,47 @@ const burst = Array.from({ length: 20 }, (_, i) => ({
   suit: suits[i % 4],
 }));
 
-/** Picks a game at random. Calls `onPick` with null when a spin starts. */
-export function Wheel({ onPick }: { onPick: (index: number | null) => void }) {
-  const choices = choicesFrom(useContent().games);
-  const slice = 360 / choices.length;
-  const colors = choices.map((_, index) => {
-    // With an odd number, the last slice would match the first one next to it.
-    const odd = choices.length % 2 === 1 && index === choices.length - 1;
-    const color = odd ? "#10225a" : index % 2 ? "#17307a" : "#0a1436";
-    return `${color} ${index * slice}deg ${(index + 1) * slice}deg`;
-  });
+export type Slice = { key: string; color: string; picture: ReactNode };
+
+/** Turns to a slice at random. `onLand` gets null when a spin starts. */
+export function SpinWheel({
+  slices,
+  result,
+  onLand,
+}: {
+  slices: Slice[];
+  /** The words under the wheel once it stops. */
+  result: (index: number) => ReactNode;
+  onLand?: (index: number | null) => void;
+}) {
+  const slice = 360 / slices.length;
+  const colors = slices.map(
+    ({ color }, index) =>
+      `${color} ${index * slice}deg ${(index + 1) * slice}deg`,
+  );
   const [angle, setAngle] = useState(0);
   const [spinning, setSpinning] = useState(false);
   const [landed, setLanded] = useState<number | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  // Leaving the page in the middle of a spin ends it, so it works on return.
+  useEffect(
+    () => () => {
+      clearTimeout(timer.current);
+      setSpinning(false);
+    },
+    [],
+  );
 
   function spin() {
     if (spinning) return;
-    const index = Math.floor(Math.random() * choices.length);
+    const index = Math.floor(Math.random() * slices.length);
     // Stop anywhere inside the slice, but not on its edge.
     const offset = (Math.random() - 0.5) * slice * 0.7;
     const stop = 360 - (index + 0.5) * slice + offset;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    onPick(null);
+    onLand?.(null);
     setLanded(null);
     setSpinning(true);
     setAngle((now) => (Math.floor(now / 360) + 6) * 360 + stop);
@@ -50,7 +62,7 @@ export function Wheel({ onPick }: { onPick: (index: number | null) => void }) {
       () => {
         setSpinning(false);
         setLanded(index);
-        onPick(index);
+        onLand?.(index);
       },
       still ? 0 : spinSeconds * 1000 + 100,
     );
@@ -78,18 +90,13 @@ export function Wheel({ onPick }: { onPick: (index: number | null) => void }) {
             }}
             aria-hidden="true"
           >
-            {choices.map(({ name, game }, index) => (
+            {slices.map(({ key, picture }, index) => (
               <span
-                key={name}
+                key={key}
                 className={styles.slice}
                 style={{ transform: `rotate(${(index + 0.5) * slice}deg)` }}
               >
-                <span
-                  className={styles.prize}
-                  style={{ width: `${Math.min(15, 180 / choices.length)}%` }}
-                >
-                  <GamePicture game={game} sizes="60px" />
-                </span>
+                <span className={styles.prize}>{picture}</span>
               </span>
             ))}
           </div>
@@ -122,11 +129,7 @@ export function Wheel({ onPick }: { onPick: (index: number | null) => void }) {
       </div>
       <p className={styles.result} aria-live="polite">
         {spinning && "Spinning..."}
-        {landed !== null && (
-          <>
-            You got <b>{choices[landed].name}</b>
-          </>
-        )}
+        {landed !== null && result(landed)}
         {!spinning && landed === null && "Tap the middle to spin"}
       </p>
     </div>

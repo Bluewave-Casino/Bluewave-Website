@@ -10,9 +10,11 @@ export function AppButton({ small = false }: { small?: boolean }) {
     <Link
       className={`${styles.button} ${small ? styles.small : styles.large}`}
       href="/get-the-app"
-      onClick={(event) =>
-        event.currentTarget.closest<HTMLElement>("[popover]")?.hidePopover()
-      }
+      onClick={({ currentTarget: link }) => {
+        // It can be in the side menu or in a popup.
+        link.closest<HTMLElement>("[popover]")?.hidePopover();
+        link.closest("dialog")?.close();
+      }}
     >
       <Icon name="download" size={small ? 18 : 22} />
       Download app
