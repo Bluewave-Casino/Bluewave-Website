@@ -57,7 +57,7 @@ export async function GetApp({ heading: Heading }: { heading: "h1" | "h2" }) {
             Add it to your Home Screen
           </p>
           <ol className={styles.steps}>
-            <li>Tap the button. It must open in Safari.</li>
+            <li>Tap the button. The app opens and shows you how.</li>
             <li>Tap Share. On newer iPhones, tap the three dots first.</li>
             <li>Tap Add to Home Screen, then Add.</li>
           </ol>
