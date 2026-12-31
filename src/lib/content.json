@@ -47,7 +47,7 @@
   ],
   "offers": [
     { "figure": "50%", "title": "Sign-up bonus", "text": "Extra when you join us." },
-    { "figure": "50%", "title": "Referral bonus", "text": "Bring a friend and get 50% of what they deposit." },
+    { "figure": "50%", "title": "Referral bonus", "text": "Bring a friend and get 50% of their first deposit, then 3% of every deposit after." },
     { "figure": "No limit", "title": "Unlimited cashout", "text": "When you deposit more than $50." }
   ],
   "cashout": {
