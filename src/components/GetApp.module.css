@@ -53,6 +53,42 @@
   grid-column: 1 / -1;
 }
 
+.code {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgb(245 196 81 / 45%);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.code b {
+  color: var(--gold);
+  letter-spacing: 0.06em;
+}
+
+.leave {
+  grid-column: 1 / -1;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.leave button {
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 0.5rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--button);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
 @media (min-width: 640px) {
   .box {
     grid-template-columns: 200px minmax(0, 1fr);
@@ -68,6 +104,10 @@
     border-bottom: 4px solid #22346f;
     border-radius: 26px;
     mask-image: none;
+  }
+
+  .leave {
+    grid-column: 2;
   }
 
   .box > .phones {

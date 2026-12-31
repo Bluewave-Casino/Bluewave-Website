@@ -1,7 +1,5 @@
 import { cacheLife } from "next/cache";
-
-export const appUrl = "https://app.bluewavecasino.com";
-export const apkUrl = `${appUrl}/bluewave.apk`;
+import { apkUrl } from "./links";
 
 /**
  * Whether the Android file is online. GitHub only makes it once the signing key

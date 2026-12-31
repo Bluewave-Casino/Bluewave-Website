@@ -49,7 +49,7 @@
   gap: 0.6rem;
 }
 
-.actions a {
+.actions :is(a, button) {
   display: grid;
   place-items: center;
   min-height: 46px;
@@ -57,10 +57,14 @@
   border: 1px solid transparent;
   border-radius: 10px;
   background: var(--button) border-box;
+  color: inherit;
+  font: inherit;
   font-size: 0.9375rem;
   font-weight: 800;
   line-height: 1.4;
+  text-align: center;
   text-decoration: none;
+  cursor: pointer;
 }
 
 /* Stretches the first button's link over the whole card. */
@@ -71,13 +75,13 @@
   border-radius: 14px;
 }
 
-.actions a + a {
+.actions a + :is(a, button) {
   position: relative;
   z-index: 1;
   border-color: rgb(120 170 255 / 45%);
   background: none;
 }
 
-.actions a + a:hover {
+.actions a + :is(a, button):hover {
   border-color: var(--text);
 }

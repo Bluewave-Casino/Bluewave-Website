@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Fragment } from "react";
+import { Fragment, Suspense } from "react";
 import { Icon, type IconName } from "./Icon";
 
 export type NavItem = {
@@ -15,8 +15,19 @@ export type NavItem = {
 
 /** Links to the pages. Marks the page you are on. */
 export function NavLinks({ items }: { items: NavItem[] }) {
-  const pathname = usePathname();
+  // An invite page only knows its address once someone opens it.
+  return (
+    <Suspense fallback={<Links items={items} />}>
+      <MarkedLinks items={items} />
+    </Suspense>
+  );
+}
 
+function MarkedLinks({ items }: { items: NavItem[] }) {
+  return <Links items={items} pathname={usePathname()} />;
+}
+
+function Links({ items, pathname }: { items: NavItem[]; pathname?: string }) {
   return items.map(({ href, label, icon, heading }) => (
     <Fragment key={href}>
       {heading && <p>{heading}</p>}
