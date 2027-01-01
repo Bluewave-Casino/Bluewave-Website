@@ -38,6 +38,10 @@ export type Content = {
     deposit: number;
     load: number;
   };
+  /** Percent of what a player makes with a bonus, and the most in dollars. 0 is no limit. */
+  bonusPlay: { share: number; most: number };
+  /** "next" is the percent of every deposit after a friend's first one. */
+  referrals: { on: boolean; next?: number };
   freePlay: { reach: string; cashout: string }[];
   news: { text: string }[];
   steps: { title: string; text: string; chat?: string }[];

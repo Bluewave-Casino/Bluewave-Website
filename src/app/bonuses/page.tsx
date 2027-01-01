@@ -13,10 +13,11 @@ export const metadata: Metadata = {
 };
 
 export default async function Bonuses() {
-  const { cashout, freePlay } = await getContent();
+  const { cashout, bonusPlay, freePlay } = await getContent();
   const { deposit, signUpBonus } = cashout;
   const load = deposit * (1 + signUpBonus / 100);
   const maximum = maximumFor(deposit, cashout);
+  const made = bonusPlay.most > 0 ? (bonusPlay.most * 100) / bonusPlay.share : 200;
 
   return (
     <>
@@ -61,6 +62,29 @@ export default async function Bonuses() {
         <Calculator />
         <p className={styles.note}>
           These are the limits, not a promise that you will win.
+        </p>
+      </section>
+
+      <section className={styles.section}>
+        <h2 className={styles.title}>Bonus play</h2>
+        <p className={styles.lead}>When you play with a bonus.</p>
+        <dl className={styles.rules}>
+          <div>
+            <dt>You can cash out</dt>
+            <dd>
+              <b>{bonusPlay.share === 50 ? "Half" : `${bonusPlay.share}%`} of what you make</b>
+            </dd>
+          </div>
+          <div>
+            <dt>Maximum cashout</dt>
+            <dd>
+              <b>{bonusPlay.most > 0 ? money(bonusPlay.most) : "No maximum"}</b>
+            </dd>
+          </div>
+        </dl>
+        <p className={styles.note}>
+          <b>Example:</b> you make {money(made)} and cash out{" "}
+          {money((made * bonusPlay.share) / 100)}.
         </p>
       </section>
 
