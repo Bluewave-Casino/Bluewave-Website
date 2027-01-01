@@ -43,7 +43,7 @@ export function MoneyWheel() {
       />
       <p className={styles.note}>
         This one is just for fun and gives no prize.{" "}
-        <Link href="/get-the-app">Get a real free spin every day in the app</Link>
+        <Link href="/get-the-app">Spin the real wheel in the app</Link>
       </p>
       <dialog
         ref={popup}
@@ -58,8 +58,8 @@ export function MoneyWheel() {
           <Image src={logo} alt="" sizes="120px" />
           <h2 id={title}>Download the app to spin for real</h2>
           <p>
-            This wheel is just for fun. In the app you get one free spin every
-            day, with real free play to win.
+            This wheel is just for fun. The wheel in the app has real free
+            play to win.
           </p>
           <AppButton />
           <button type="button" onClick={() => popup.current?.close()}>
