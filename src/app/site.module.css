@@ -560,8 +560,13 @@
 .footer nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
+  gap: 0 1.25rem;
   font-weight: 700;
+}
+
+/* Tall enough for a finger */
+.footer nav a {
+  padding: 0.6rem 0;
 }
 
 /* Round chat button. Phones have "Message" in the tabs instead. */

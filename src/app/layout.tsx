@@ -145,7 +145,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/questions">Questions</Link>
               <Link href="/questions#play-responsibly">Play responsibly</Link>
             </nav>
-            <p>© 2026 Blue Wave Gaming, 18+</p>
+            <p>© Blue Wave Gaming, 18+</p>
           </footer>
 
           <a
